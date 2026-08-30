@@ -89,11 +89,11 @@ local function BuildRenameControl(container)
 					hasEditBox = 1,
 					maxLetters = addon.Constants.NOTE_TITLE_MAX_LENGTH,
 					OnAccept = function(self)
-						local newNoteTitle = self.editBox:GetText()
+						local newNoteTitle = self.EditBox:GetText()
 						handleRename(newNoteTitle)
 					end,
 					EditBoxOnEnterPressed = function(self)
-						local newNoteTitle = self:GetParent().editBox:GetText()
+						local newNoteTitle = self:GetText()
 						handleRename(newNoteTitle)
 						self:GetParent():Hide()
 					end,
