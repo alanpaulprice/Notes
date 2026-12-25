@@ -149,6 +149,7 @@ function Utilities:CloneTable(original)
 end
 
 function Utilities:RunCallbackForGameVersion(callbacks)
+	print("WOW_PROJECT_ID", WOW_PROJECT_ID)
 	self:CheckType(callbacks, "table")
 	self:CheckType(callbacks.mainline, "function", "nil")
 	self:CheckType(callbacks.classic, "function", "nil")
@@ -165,6 +166,12 @@ function Utilities:RunCallbackForGameVersion(callbacks)
 	elseif WOW_PROJECT_ID == WOW_PROJECT_CLASSIC then
 		if type(callbacks.classic) == "function" then
 			return callbacks.classic()
+		else
+			error(errorMessage)
+		end
+	elseif WOW_PROJECT_ID == WOW_PROJECT_BURNING_CRUSADE_CLASSIC then
+		if type(callbacks.classic) == "function" then
+			return callbacks.tbcClassic()
 		else
 			error(errorMessage)
 		end

@@ -69,6 +69,35 @@ local function BuildRenameControl(container)
 			addon.MainUi:UpdateStatusText()
 		end
 
+		local tbcAndClassicCallback = function()
+			local renameDialogName = string.upper(addonName) .. "_RENAME"
+
+			StaticPopupDialogs[renameDialogName] = {
+				text = text,
+				button1 = _G.SAVE,
+				button2 = _G.CANCEL,
+				hasEditBox = 1,
+				maxLetters = addon.Constants.NOTE_TITLE_MAX_LENGTH,
+				OnAccept = function(self)
+					local newNoteTitle = self.EditBox:GetText()
+					handleRename(newNoteTitle)
+				end,
+				EditBoxOnEnterPressed = function(self)
+					local newNoteTitle = self:GetText()
+					handleRename(newNoteTitle)
+					self:GetParent():Hide()
+				end,
+				EditBoxOnEscapePressed = function(self)
+					self:GetParent():Hide()
+				end,
+				timeout = 0,
+				whileDead = 1,
+				hideOnEscape = 1,
+			}
+
+			StaticPopup_Show(renameDialogName)
+		end
+
 		addon.Utilities:RunCallbackForGameVersion({
 			mainline = function()
 				StaticPopup_ShowCustomGenericInputBox({
@@ -79,34 +108,8 @@ local function BuildRenameControl(container)
 					countInvisibleLetters = true,
 				})
 			end,
-			classic = function()
-				local renameDialogName = string.upper(addonName) .. "_RENAME"
-
-				StaticPopupDialogs[renameDialogName] = {
-					text = text,
-					button1 = _G.SAVE,
-					button2 = _G.CANCEL,
-					hasEditBox = 1,
-					maxLetters = addon.Constants.NOTE_TITLE_MAX_LENGTH,
-					OnAccept = function(self)
-						local newNoteTitle = self.EditBox:GetText()
-						handleRename(newNoteTitle)
-					end,
-					EditBoxOnEnterPressed = function(self)
-						local newNoteTitle = self:GetText()
-						handleRename(newNoteTitle)
-						self:GetParent():Hide()
-					end,
-					EditBoxOnEscapePressed = function(self)
-						self:GetParent():Hide()
-					end,
-					timeout = 0,
-					whileDead = 1,
-					hideOnEscape = 1,
-				}
-
-				StaticPopup_Show(renameDialogName)
-			end,
+			classic = tbcAndClassicCallback,
+			tbcClassic = tbcAndClassicCallback,
 		})
 
 		widget:SetValue(nil)
@@ -136,6 +139,24 @@ local function BuildDeleteControl(container)
 			addon.MainUi:UpdateStatusText()
 		end
 
+		local tbcAndClassicCallback = function()
+			local deleteDialogName = string.upper(addonName) .. "_DELETE"
+
+			StaticPopupDialogs[deleteDialogName] = {
+				text = text,
+				button1 = _G.DELETE,
+				button2 = _G.CANCEL,
+				OnAccept = handleDelete,
+				timeout = 0,
+				exclusive = 1,
+				whileDead = 1,
+				hideOnEscape = 1,
+				showAlert = 1,
+			}
+
+			StaticPopup_Show(deleteDialogName)
+		end
+
 		addon.Utilities:RunCallbackForGameVersion({
 			mainline = function()
 				StaticPopup_ShowCustomGenericConfirmation({
@@ -145,23 +166,8 @@ local function BuildDeleteControl(container)
 					cancelText = _G.CANCEL,
 				})
 			end,
-			classic = function()
-				local deleteDialogName = string.upper(addonName) .. "_DELETE"
-
-				StaticPopupDialogs[deleteDialogName] = {
-					text = text,
-					button1 = _G.DELETE,
-					button2 = _G.CANCEL,
-					OnAccept = handleDelete,
-					timeout = 0,
-					exclusive = 1,
-					whileDead = 1,
-					hideOnEscape = 1,
-					showAlert = 1,
-				}
-
-				StaticPopup_Show(deleteDialogName)
-			end,
+			classic = tbcAndClassicCallback,
+			tbcClassic = tbcAndClassicCallback,
 		})
 
 		widget:SetValue(nil)
